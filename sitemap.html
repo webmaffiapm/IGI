@@ -159,7 +159,8 @@
             color: var(--igi-green-dark);
         }
 
-        a.node {
+        a.node,
+        .node.secondary {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -167,18 +168,65 @@
         }
 
         /* Tick indicator for shared/linked nodes */
-        .node-tick {
+        .node-tick,
+        .node-icon {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             width: 17px;
             height: 17px;
-            color: var(--igi-green-dark);
-            background: rgba(34, 153, 68, 0.14);
             border-radius: 50%;
             padding: 2.5px;
             flex-shrink: 0;
             transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .node-tick {
+            color: var(--igi-green-dark);
+            background: rgba(34, 153, 68, 0.14);
+        }
+
+        .node-icon.node-dev {
+            background: rgba(59, 130, 246, 0.14);
+        }
+
+        .root .node-icon.node-dev {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .node-icon.node-pending {
+            background: rgba(239, 68, 68, 0.14);
+        }
+
+        .node-icon img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+        }
+
+        /* Bottom-right status legend */
+        .legend {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 12px 16px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+            color: #1f2937;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         a.node:hover .node-tick {
@@ -459,11 +507,14 @@
             <a class="node root" href="https://igi-design.vercel.app/home-v4.2-2" target="_blank"
                 rel="noopener noreferrer">
                 <span>Home Page</span>
-                <span class="node-tick" title="Shared with client">
+                <span class="node-tick" title="Design completed">
                     <svg viewBox="0 -0.5 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M5.5 12.5L10.167 17L19.5 8" stroke="currentColor" stroke-width="2.5"
                             stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
+                </span>
+                <span class="node-icon node-dev" title="Development completed">
+                    <img src="development.svg" alt="Development completed">
                 </span>
             </a>
 
@@ -548,7 +599,10 @@
                     </div>
                     <div class="children">
                         <div class="node secondary">
-                            Company
+                            <span>Company</span>
+                            <span class="node-icon node-pending" title="Content pending">
+                                <img src="wrong.svg" alt="Content pending">
+                            </span>
                         </div>
                         <a class="node secondary" href="https://igi-design.vercel.app/leadership" target="_blank"
                             rel="noopener noreferrer">
@@ -598,17 +652,16 @@
                                 </svg>
                             </span>
                         </a>
-                            <a class="node secondary"
-                                href="https://igi-design.vercel.app/publications-and-presentations" target="_blank"
-                                rel="noopener noreferrer">
-                                <span>Publications &amp; Presentations</span>
-                                <span class="node-tick" title="Shared with client">
-                                    <svg viewBox="0 -0.5 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M5.5 12.5L10.167 17L19.5 8" stroke="currentColor" stroke-width="2.5"
-                                            stroke-linecap="round" stroke-linejoin="round" />
-                                    </svg>
-                                </span>
-                            </a>
+                        <a class="node secondary" href="https://igi-design.vercel.app/publications-and-presentations"
+                            target="_blank" rel="noopener noreferrer">
+                            <span>Publications &amp; Presentations</span>
+                            <span class="node-tick" title="Shared with client">
+                                <svg viewBox="0 -0.5 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5.5 12.5L10.167 17L19.5 8" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                        </a>
                     </div>
                 </section>
 
@@ -632,6 +685,30 @@
                 </section>
             </div>
 
+        </div>
+    </div>
+
+    <div class="legend" aria-label="Status indicators">
+        <div class="legend-item">
+            <span class="node-tick">
+                <svg viewBox="0 -0.5 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5.5 12.5L10.167 17L19.5 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </span>
+            <span>Design completed</span>
+        </div>
+        <div class="legend-item">
+            <span class="node-icon node-dev">
+                <img src="development.svg" alt="Development completed">
+            </span>
+            <span>Development completed</span>
+        </div>
+        <div class="legend-item">
+            <span class="node-icon node-pending">
+                <img src="wrong.svg" alt="Content pending">
+            </span>
+            <span>Content pending</span>
         </div>
     </div>
 
